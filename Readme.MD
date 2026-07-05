@@ -13,5 +13,5 @@ An automated, self-hosted media request and streaming ecosystem designed for com
 
 1. **Clone this repository to your target host:**
    ```bash
-   git clone [https://github.com/YOUR-USERNAME/oneflix-share.git](https://github.com/YOUR-USERNAME/oneflix-share.git)
+   git clone [https://github.com/sandeepkhatri057/Oneflix.git](https://github.com/sandeepkhatri057/Oneflix.git)
    cd oneflix-share
