@@ -1,0 +1,15 @@
+# Ignore Docker environment variables
+.env
+
+# Ignore application configurations and databases
+appdata/
+
+# Ignore all downloaded media files
+media/
+
+# Ignore OS generated files
+.DS_Store
+Thumbs.db
+
+# Ignore log files
+*.log

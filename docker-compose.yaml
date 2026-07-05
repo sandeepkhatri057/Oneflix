@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  jellyfin:
+    image: lscr.io/linuxserver/jellyfin:latest
+    container_name: flix_theater
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-Etc/UTC}
+    ports:
+      - "8097:8096"
+    volumes:
+      - ./appdata/jellyfin:/config
+      - ./media:/data
+    networks:
+      - oneflix_net
+    restart: unless-stopped
+
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: flix_downloader
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-Etc/UTC}
+      - WEBUI_PORT=8083
+    ports:
+      - "8083:8083"
+    volumes:
+      - ./appdata/qbittorrent:/config
+      - ./media/downloads:/downloads
+    networks:
+      - oneflix_net
+    restart: unless-stopped
+
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    container_name: flix_tv_engine
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-Etc/UTC}
+    ports:
+      - "8989:8989"
+    volumes:
+      - ./appdata/sonarr:/config
+      - ./media:/data
+    networks:
+      - oneflix_net
+    restart: unless-stopped
+
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: flix_movie_engine
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-Etc/UTC}
+    ports:
+      - "7878:7878"
+    volumes:
+      - ./appdata/radarr:/config
+      - ./media:/data
+    networks:
+      - oneflix_net
+    restart: unless-stopped
+
+  seerr:
+    image: ghcr.io/seerr-team/seerr:latest
+    container_name: one_app_flix
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-Etc/UTC}
+    ports:
+      - "5055:5055"
+    volumes:
+      - ./appdata/seerr:/app/config
+    networks:
+      - oneflix_net
+    restart: unless-stopped
+
+networks:
+  oneflix_net:
+    name: oneflix_network
+    driver: bridge
